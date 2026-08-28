@@ -10,11 +10,22 @@ using Shoping.DAL.Seeder;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Database Context Configuration
+var dbProvider = builder.Configuration.GetValue<string>("DatabaseProvider") ?? "SqlServer";
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
     ?? "Server=.;Database=ShopingDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString));
+{
+    if (dbProvider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase) || 
+        (connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase) && !connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase)))
+    {
+        options.UseSqlite(connectionString);
+    }
+    else
+    {
+        options.UseSqlServer(connectionString);
+    }
+});
 
 // 2. Identity Configuration
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
