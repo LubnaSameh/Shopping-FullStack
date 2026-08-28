@@ -39,3 +39,8 @@ _ReSharper*/
 .DS_Store
 Thumbs.db
 desktop.ini
+publish_output/
+*.zip
+*.db
+*.db-shm
+*.db-wal
