@@ -1,6 +1,6 @@
 # 🛒 SHOPING — Modern Full-Stack E-Commerce Platform
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Online-success?style=for-the-badge&logo=googlechrome&logoColor=white)](http://lubna-shopping.runasp.net)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Online-success?style=for-the-badge&logo=googlechrome&logoColor=white)](https://lubna-shopping.runasp.net)
 [![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet)
 [![EF Core](https://img.shields.io/badge/Entity_Framework-Core_9.0-512BD4?style=for-the-badge&logo=nuget&logoColor=white)](https://learn.microsoft.com/ef/core/)
@@ -10,7 +10,7 @@
 
 A high-performance, enterprise-grade **Full-Stack E-Commerce Web Application** engineered with **ASP.NET Core 9 MVC**, **Entity Framework Core**, **MS SQL Server / SQLite**, and **ASP.NET Core Identity**. Built following **Clean Architecture (3-Tier)** principles and the **Repository & Unit of Work Patterns** for high scalability, maintainability, and security.
 
-> 🌐 **Live Demo Website:** [http://lubna-shopping.runasp.net](http://lubna-shopping.runasp.net)
+> 🌐 **Live Demo Website:** [https://lubna-shopping.runasp.net](https://lubna-shopping.runasp.net)
 
 ---
 
