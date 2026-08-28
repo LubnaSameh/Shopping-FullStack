@@ -1,13 +1,27 @@
-﻿# 🛒 SHOPING — Modern Full-Stack E-Commerce Platform
+# 🛒 SHOPING — Modern Full-Stack E-Commerce Platform
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Online-success?style=for-the-badge&logo=googlechrome&logoColor=white)](http://lubna-shopping.runasp.net)
 [![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet)
 [![EF Core](https://img.shields.io/badge/Entity_Framework-Core_9.0-512BD4?style=for-the-badge&logo=nuget&logoColor=white)](https://learn.microsoft.com/ef/core/)
-[![SQL Server](https://img.shields.io/badge/Database-MS_SQL_Server-CC292B?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![Database](https://img.shields.io/badge/Database-SQL_Server_%26_SQLite-CC292B?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![Bootstrap 5.3](https://img.shields.io/badge/UI_Design-Bootstrap_5.3_|_Glassmorphism-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-A high-performance, enterprise-grade **Full-Stack E-Commerce Web Application** engineered with **ASP.NET Core 9 MVC**, **Entity Framework Core**, **MS SQL Server**, and **ASP.NET Core Identity**. Built following **Clean Architecture (3-Tier)** principles and the **Repository & Unit of Work Patterns** for high scalability, maintainability, and security.
+A high-performance, enterprise-grade **Full-Stack E-Commerce Web Application** engineered with **ASP.NET Core 9 MVC**, **Entity Framework Core**, **MS SQL Server / SQLite**, and **ASP.NET Core Identity**. Built following **Clean Architecture (3-Tier)** principles and the **Repository & Unit of Work Patterns** for high scalability, maintainability, and security.
+
+> 🌐 **Live Demo Website:** [http://lubna-shopping.runasp.net](http://lubna-shopping.runasp.net)
+
+---
+
+## 🔑 Demo Credentials (Quick Testing)
+
+Use the pre-seeded credentials below to test both the customer shopping flow and the administrative management portal:
+
+| Role | Email | Password | Access Level |
+| :--- | :--- | :--- | :--- |
+| **👑 Administrator** | `admin@shoping.com` | `Admin@123` | Storefront + `/Admin` Portal Dashboard |
+| **🛍️ Demo Customer** | `user@shoping.com` | `User@123` | Storefront + Shopping Cart + `/Account` Orders |
 
 ---
 
@@ -15,7 +29,7 @@ A high-performance, enterprise-grade **Full-Stack E-Commerce Web Application** e
 
 ### 🛍️ 1. Customer Storefront & Shopping Experience
 - **Dynamic Catalog & Advanced Filtering**: Filter products by multiple categories, price ranges, search terms, and instant sorting (Price: Low to High, Price: High to Low, Newest Arrivals, Top Rated).
-- **Product Details & Reviews**: Rich product presentations with high-definition imagery, stock status badges, dynamic discount calculations, customer reviews, and interactive 5-star rating submissions.
+- **Product Details & Customer Reviews**: Rich product presentations with high-definition imagery, stock status badges, dynamic discount calculations, customer reviews, and interactive 5-star rating submissions.
 - **Persistent Shopping Cart**: Session-backed shopping cart with dynamic item quantity updates, real-time subtotal calculation, instant removal, and clear-cart actions.
 - **Secure Checkout Pipeline**: Enforced authenticated checkout workflow with customer contact verification, delivery address input, and multiple payment methods (Credit Card, PayPal, Cash on Delivery).
 - **Order Tracking & Printable Receipts**: Live order lifecycle progression tracker (Confirmed -> Processing -> Dispatched -> Delivered) with a clean, print-ready receipt layout.
@@ -23,26 +37,23 @@ A high-performance, enterprise-grade **Full-Stack E-Commerce Web Application** e
 
 ### 🛡️ 2. Admin Management Portal (/Admin)
 - **Executive Analytics Dashboard**: Real-time KPI summaries including Total Sales Revenue, Total Orders, Product Count, and Customer Volume, alongside recent orders tracking.
-- **Product Management (CRUD)**: Full inventory control with SKU tracking, category mapping, price & discount configuration, stock quantity updates, and image URL preview.
+- **Product Inventory Management (CRUD)**: Full inventory control with SKU tracking, category mapping, price & discount configuration, stock quantity updates, and image upload/preview.
 - **Category Taxonomy Management (CRUD)**: Organize store taxonomy with custom Bootstrap Icons, descriptions, and featured flags.
-- **Order Management Workflow**: Manage and transition order states (Pending -> Processing -> Shipped -> Delivered / Cancelled) and inspect full customer shipping records.
+- **Order Management Workflow**: Manage and transition order states (`Pending` ➔ `Processing` ➔ `Shipped` ➔ `Delivered` / `Cancelled`) and inspect full customer shipping records.
 - **Customer Directory**: Audit registered customers, view contact information, registration timestamps, and assigned security roles.
 
 ### 🔒 3. Enterprise Security & Architecture
 - **ASP.NET Core Identity**: Secure password hashing, multi-role authorization (Admin vs Customer), cookie-based authentication, and access-denied handling.
 - **CSRF Protection**: Integrated Anti-Forgery validation across all postback operations.
 - **Secure Data Access**: Parameterized queries via Entity Framework Core to eliminate SQL injection vulnerabilities.
-- **Clean 3-Tier Separation**:
-  - Shoping.Presentation: Controllers, Razor Views, Admin Area, ViewModels, and UI assets.
-  - Shoping.BLL: Business logic services, DTOs, and interface contracts.
-  - Shoping.DAL: Entity definitions, DbContext, Repository pattern, and database seeders.
-- **Automatic Zero-Configuration Startup**: The application auto-migrates and seeds initial categories, tech flagship products, customer reviews, and default accounts on the very first run.
+- **Flexible Dual Database Provider**: Automatically supports **Microsoft SQL Server** for enterprise/local environments and **SQLite** for zero-configuration cloud deployments.
+- **Automatic Zero-Configuration Startup**: The application auto-migrates and seeds initial categories, flagship tech products, customer reviews, and default accounts on the very first run.
 
 ---
 
 ## 🏗️ Architecture & Project Structure
 
-\\\plaintext
+```plaintext
 Shoping/
 ├── Shoping.sln                          # Solution Root File
 │
@@ -67,49 +78,38 @@ Shoping/
     ├── wwwroot/                         # Static Assets (Custom CSS, JS, Vendor Libraries)
     ├── appsettings.json                 # Connection Strings & App Configurations
     └── Program.cs                       # DI Container, Middleware Pipeline & Seeding
-\\\
+```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Quick Start Guide (Local Development)
 
 ### Prerequisites
 - [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) installed on your machine.
 - [Microsoft SQL Server](https://www.microsoft.com/sql-server) or **LocalDB** (included with Visual Studio).
 
 ### 1. Clone the Repository
-\\\ash
+```bash
 git clone https://github.com/LubnaSameh/Shopping-FullStack.git
 cd Shopping-FullStack
-\\\
+```
 
-### 2. Configure Database Connection
-Open Shoping.Presentation/appsettings.json and adjust the connection string if needed (default is configured for local SQL Server):
-\\\json
+### 2. Configure Database Connection (Optional)
+By default, the application is configured with auto-seeding. You can adjust `Shoping.Presentation/appsettings.json` if using a custom SQL Server instance:
+```json
 "ConnectionStrings": {
   "DefaultConnection": "Server=.;Database=ShopingDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
 }
-\\\
+```
 
 ### 3. Run the Application
 You can run the project directly from the CLI:
-\\\ash
+```bash
 dotnet run --project Shoping.Presentation
-\\\
-Or open Shoping.sln in **Visual Studio 2022 / 2025** or **JetBrains Rider** and press **F5**.
+```
+Or open `Shoping.sln` in **Visual Studio 2022 / 2025** or **JetBrains Rider** and press **F5**.
 
 > 💡 **Note**: On the initial run, the application will automatically create the database and seed it with demo categories, products, customer reviews, and admin/user accounts.
-
----
-
-## 🔑 Default Demo Credentials
-
-You can use the pre-seeded accounts to explore both customer and admin features:
-
-| Role | Email | Password | Access Area |
-| :--- | :--- | :--- | :--- |
-| **Administrator** | dmin@shoping.com | Admin@123 | Storefront & /Admin Portal |
-| **Demo Customer** | user@shoping.com | User@123 | Storefront & /Account Profile |
 
 ---
 
