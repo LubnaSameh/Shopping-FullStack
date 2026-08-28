@@ -1,0 +1,252 @@
+@model DashboardStatsDto
+@{
+    ViewData["Title"] = "Executive Analytics & Operations";
+}
+
+<!-- KPI Cards Grid -->
+<div class="row g-3 mb-4">
+    <!-- Total Sales -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase tracking-wider">Gross Platform Revenue</span>
+                    <h3 class="fw-bold text-dark my-1 font-mono">$@Model.TotalSales.ToString("N2")</h3>
+                    <span class="text-success small fw-bold"><i class="bi bi-graph-up-arrow me-1"></i> Peak Performance</span>
+                </div>
+                <div class="stat-icon-wrapper bg-primary-subtle text-primary">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Orders -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase tracking-wider">Total Orders Fulfilled</span>
+                    <h3 class="fw-bold text-dark my-1 font-mono">@Model.TotalOrders</h3>
+                    <span class="text-info small fw-bold font-mono"><i class="bi bi-clock-history me-1"></i> @Model.PendingOrders pending</span>
+                </div>
+                <div class="stat-icon-wrapper bg-info-subtle text-info">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Products -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase tracking-wider">Active Catalog SKUs</span>
+                    <h3 class="fw-bold text-dark my-1 font-mono">@Model.TotalProducts</h3>
+                    <span class="text-muted small">Live catalog items</span>
+                </div>
+                <div class="stat-icon-wrapper bg-success-subtle text-success">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase tracking-wider">Inventory Alerts</span>
+                    <h3 class="fw-bold text-danger my-1 font-mono">@Model.LowStockCount</h3>
+                    <span class="text-danger small fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i> Low Stock (≤ 5)</span>
+                </div>
+                <div class="stat-icon-wrapper bg-danger-subtle text-danger">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <!-- Sales Overview Graph -->
+    <div class="col-lg-8">
+        <div class="bg-white rounded-4 border p-4 shadow-sm h-100">
+            <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                <h5 class="fw-bold mb-0 font-display fs-6"><i class="bi bi-graph-up text-primary me-2"></i> Monthly Revenue Trajectory</h5>
+                <span class="badge bg-light text-muted border font-mono">Trailing 6 Months</span>
+            </div>
+            <div style="height: 300px;">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Breakdown -->
+    <div class="col-lg-4">
+        <div class="bg-white rounded-4 border p-4 shadow-sm h-100">
+            <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                <h5 class="fw-bold mb-0 font-display fs-6"><i class="bi bi-pie-chart text-primary me-2"></i> Product Distribution</h5>
+            </div>
+            <div style="height: 300px;" class="d-flex align-items-center justify-content-center">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Orders & Low Stock Tables -->
+<div class="row g-4">
+    <!-- Recent Orders -->
+    <div class="col-lg-8">
+        <div class="bg-white rounded-4 border shadow-sm p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                <h5 class="fw-bold mb-0 font-display fs-6"><i class="bi bi-receipt text-primary me-2"></i> Real-Time Recent Orders</h5>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill">View All Orders</a>
+            </div>
+
+            @if (!Model.RecentOrders.Any())
+            {
+                <p class="text-muted text-center py-4 small">No customer transactions recorded yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="small text-uppercase fw-bold text-muted">Order ID</th>
+                                <th class="small text-uppercase fw-bold text-muted">Customer</th>
+                                <th class="small text-uppercase fw-bold text-muted">Amount</th>
+                                <th class="small text-uppercase fw-bold text-muted">Status</th>
+                                <th class="small text-uppercase fw-bold text-muted">Date</th>
+                                <th class="text-center small text-uppercase fw-bold text-muted">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-primary font-mono">#@order.OrderNumber</td>
+                                    <td>@order.CustomerName</td>
+                                    <td class="fw-bold font-mono">$@order.FinalAmount.ToString("N2")</td>
+                                    <td>
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 font-mono">@order.Status</span>
+                                    </td>
+                                    <td class="text-muted small font-mono">@order.OrderDate.ToString("MMM dd, yyyy")</td>
+                                    <td class="text-center">
+                                        <a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id" class="btn btn-light btn-sm rounded-pill">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Low Stock Alert Box -->
+    <div class="col-lg-4">
+        <div class="bg-white rounded-4 border shadow-sm p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                <h5 class="fw-bold text-danger mb-0 font-display fs-6"><i class="bi bi-exclamation-triangle-fill me-2"></i> Low Stock Threshold</h5>
+                <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="btn btn-outline-danger btn-sm rounded-pill">Inventory</a>
+            </div>
+
+            @if (!Model.LowStockProducts.Any())
+            {
+                <div class="text-center py-4 text-success">
+                    <i class="bi bi-check-circle-fill fs-2"></i>
+                    <p class="mt-2 mb-0 fw-semibold small">All catalog items have healthy stock levels!</p>
+                </div>
+            }
+            else
+            {
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var p in Model.LowStockProducts)
+                    {
+                        <div class="d-flex align-items-center justify-content-between p-2 bg-light rounded-3 border">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="@p.ImageUrl" class="rounded-2 border" width="40" height="40" style="object-fit: cover;" alt="@p.Name" />
+                                <div>
+                                    <div class="fw-bold small text-truncate" style="max-width: 140px;">@p.Name</div>
+                                    <span class="badge bg-danger rounded-pill font-mono">Units left: @p.StockQuantity</span>
+                                </div>
+                            </div>
+                            <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-primary btn-sm rounded-pill">
+                                Restock
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Sales Chart
+        const ctxSales = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctxSales, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyLabels)),
+                datasets: [{
+                    label: 'Gross Sales ($)',
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlySales)),
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.08)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#4f46e5',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Categories Doughnut Chart
+        const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctxCategory, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryLabels)),
+                datasets: [{
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryProductCounts)),
+                    backgroundColor: ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                }
+            }
+        });
+    </script>
+}

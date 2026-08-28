@@ -1,0 +1,192 @@
+@model CheckoutDto
+@{
+    ViewData["Title"] = "Secure Checkout & Payment";
+}
+
+<!-- Page Header -->
+<div class="mb-4 pb-3 border-bottom">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-2">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted"><i class="bi bi-house me-1"></i>Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Cart" asp-action="Index" class="text-decoration-none text-muted">Cart</a></li>
+            <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Checkout</li>
+        </ol>
+    </nav>
+    <div class="d-flex align-items-center justify-content-between">
+        <div>
+            <h1 class="h3 fw-black mb-1 font-display"><i class="bi bi-shield-lock-fill text-primary me-2"></i> Express Checkout</h1>
+            <p class="text-muted small mb-0">Provide your shipping address and select your preferred payment method</p>
+        </div>
+    </div>
+</div>
+
+@if (!User.Identity?.IsAuthenticated == true)
+{
+    <div class="alert alert-warning rounded-4 border-0 shadow-sm p-4 text-center mb-4">
+        <i class="bi bi-person-lock fs-1 text-warning d-block mb-2"></i>
+        <h5 class="fw-bold font-display">Account Required for Checkout</h5>
+        <p class="small text-muted mb-3">You need to be logged in to securely place orders and track shipment delivery.</p>
+        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Checkout" class="btn btn-modern-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Your Account
+        </a>
+    </div>
+}
+
+<form asp-controller="Checkout" asp-action="ProcessOrder" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-4 border-0 mb-4 shadow-sm"></div>
+
+    <div class="row g-4 mb-5">
+        <!-- Shipping & Payment Form -->
+        <div class="col-lg-7">
+            <!-- 1. Shipping Details -->
+            <div class="bg-white rounded-4 border shadow-sm p-4 mb-4">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom text-dark font-display">
+                    <i class="bi bi-geo-alt-fill text-primary me-2"></i> 1. Shipping Address & Contact Info
+                </h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Full Name <span class="text-danger">*</span></label>
+                        <input asp-for="FullName" class="form-control rounded-3" placeholder="John Doe" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Phone Number <span class="text-danger">*</span></label>
+                        <input asp-for="Phone" class="form-control rounded-3" placeholder="+1 (555) 019-2834" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Email" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Email for Receipt & Tracking <span class="text-danger">*</span></label>
+                        <input asp-for="Email" class="form-control rounded-3" placeholder="john.doe@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="City" class="form-label small fw-bold text-muted text-uppercase tracking-wider">State / City / Region <span class="text-danger">*</span></label>
+                        <input asp-for="City" class="form-control rounded-3" placeholder="New York, California, Cairo, London..." />
+                        <span asp-validation-for="City" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PostalCode" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Postal / ZIP Code</label>
+                        <input asp-for="PostalCode" class="form-control rounded-3" placeholder="10001" />
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Address" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Street Address & Apartment <span class="text-danger">*</span></label>
+                        <textarea asp-for="Address" class="form-control rounded-3" rows="2" placeholder="Suite 400, 123 Tech Boulevard..."></textarea>
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Delivery Instructions (Optional)</label>
+                        <input asp-for="Notes" class="form-control rounded-3" placeholder="Leave at front desk, gate access code, etc." />
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Payment Method -->
+            <div class="bg-white rounded-4 border shadow-sm p-4">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom text-dark font-display">
+                    <i class="bi bi-wallet2 text-primary me-2"></i> 2. Select Payment Method
+                </h5>
+
+                <div class="d-flex flex-column gap-3">
+                    <label class="p-3 border rounded-4 d-flex align-items-center justify-content-between cursor-pointer hover-bg-light transition-all">
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="radio" asp-for="PaymentMethod" value="@PaymentMethod.CreditCard" class="form-check-input" checked />
+                            <div>
+                                <div class="fw-bold text-dark">Credit or Debit Card (Visa / MasterCard / Amex)</div>
+                                <small class="text-muted">Instant 256-bit encrypted global processing</small>
+                            </div>
+                        </div>
+                        <div class="fs-3 text-primary">
+                            <i class="bi bi-credit-card-2-front"></i>
+                        </div>
+                    </label>
+
+                    <label class="p-3 border rounded-4 d-flex align-items-center justify-content-between cursor-pointer hover-bg-light transition-all">
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="radio" asp-for="PaymentMethod" value="@PaymentMethod.CashOnDelivery" class="form-check-input" />
+                            <div>
+                                <div class="fw-bold text-dark">Cash on Delivery (COD)</div>
+                                <small class="text-muted">Pay in cash when our courier delivers to your door</small>
+                            </div>
+                        </div>
+                        <i class="bi bi-cash-coin fs-3 text-success"></i>
+                    </label>
+
+                    <label class="p-3 border rounded-4 d-flex align-items-center justify-content-between cursor-pointer hover-bg-light transition-all">
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="radio" asp-for="PaymentMethod" value="@PaymentMethod.InstaPay" class="form-check-input" />
+                            <div>
+                                <div class="fw-bold text-dark">InstaPay / Mobile Smart Wallet</div>
+                                <small class="text-muted">Instant bank transfer via digital banking app</small>
+                            </div>
+                        </div>
+                        <i class="bi bi-phone-fill fs-3 text-info"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Items & Final Confirmation -->
+        <div class="col-lg-5">
+            <div class="bg-white rounded-4 border shadow-sm p-4 sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-4 pb-2 border-bottom font-display"><i class="bi bi-bag-check text-primary me-2"></i> Review Your Order</h5>
+
+                <div class="d-flex flex-column gap-3 mb-4 max-h-64 overflow-y-auto pe-1">
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="@(string.IsNullOrEmpty(item.ProductImage) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100" : item.ProductImage)" 
+                                     class="rounded-3 border" width="45" height="45" style="object-fit: cover;" alt="@item.ProductName" />
+                                <div>
+                                    <div class="small fw-bold text-truncate" style="max-width: 170px;">@item.ProductName</div>
+                                    <small class="text-muted font-mono">Qty: @item.Quantity × $@item.UnitPrice.ToString("N2")</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold small text-dark font-mono">$@item.TotalPrice.ToString("N2")</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="border-top pt-3">
+                    <div class="d-flex justify-content-between mb-2 text-muted small">
+                        <span>Items Subtotal:</span>
+                        <span class="fw-bold text-dark font-mono">$@Model.Cart.SubTotal.ToString("N2")</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2 text-muted small">
+                        <span>Shipping & Handling:</span>
+                        @if (Model.Cart.ShippingCost == 0)
+                        {
+                            <span class="fw-bold text-success font-mono">FREE</span>
+                        }
+                        else
+                        {
+                            <span class="fw-bold text-dark font-mono">$@Model.Cart.ShippingCost.ToString("N2")</span>
+                        }
+                    </div>
+
+                    <div class="d-flex justify-content-between my-3 pt-3 border-top">
+                        <span class="fs-5 fw-bold text-dark font-display">Total Amount Due:</span>
+                        <span class="fs-4 fw-bold text-primary font-mono">$@Model.Cart.TotalAmount.ToString("N2")</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-modern-primary btn-lg w-100 rounded-pill py-3 mt-3 shadow-sm">
+                    <i class="bi bi-lock-fill me-2"></i> Place Order Now
+                </button>
+
+                <div class="text-center mt-3 small text-muted">
+                    <i class="bi bi-shield-check text-success me-1"></i> By completing order, you agree to our Terms and 30-day Return Policy.
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,106 @@
+@using Microsoft.AspNetCore.Identity
+@using Shoping.DAL.Entities
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Operations Portal | SHOPING 2026</title>
+    
+    <!-- Local Standard Bootstrap 5.3 LTR -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <!-- Local Bootstrap Icons -->
+    <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" />
+    
+    <!-- Custom Site & Admin Styles -->
+    <link rel="stylesheet" href="~/css/site.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body style="background-color: #f8fafc;">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar shadow-lg" id="adminSidebar">
+        <!-- Brand Header -->
+        <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+            <div class="brand-icon-wrapper p-2 d-flex align-items-center justify-content-center shadow" style="width: 40px; height: 40px;">
+                <i class="bi bi-hexagon-half fs-5"></i>
+            </div>
+            <div>
+                <h5 class="fw-black text-white mb-0 font-display">SHOP<span class="text-gradient">ING</span></h5>
+                <span class="text-secondary small font-mono" style="font-size: 0.7rem;">COMMAND CENTER 2026</span>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-grow-1 d-flex flex-column gap-1">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                <i class="bi bi-speedometer2"></i> Executive Dashboard
+            </a>
+            
+            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")">
+                <i class="bi bi-box-seam"></i> Product Inventory
+            </a>
+            
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Categories" ? "active" : "")">
+                <i class="bi bi-tags"></i> Taxonomy & Categories
+            </a>
+            
+            <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")">
+                <i class="bi bi-receipt"></i> Orders & Invoices
+            </a>
+            
+            <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "active" : "")">
+                <i class="bi bi-people"></i> Accounts & Roles
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="pt-3 border-top border-secondary border-opacity-25 d-flex flex-column gap-2">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-sm rounded-pill d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-box-arrow-up-right"></i> View Customer Store
+            </a>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-danger btn-sm rounded-pill w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Admin Main Content Area -->
+    <div class="admin-main-content">
+        <!-- Topbar -->
+        <div class="bg-white rounded-4 border p-3 shadow-sm mb-4 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-light d-lg-none rounded-3" type="button" onclick="document.getElementById('adminSidebar').classList.toggle('show')">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <h4 class="fw-bold mb-0 text-dark font-display fs-5">@ViewData["Title"]</h4>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="rounded-circle border" width="36" height="36" alt="Admin Avatar" />
+                    <div class="d-none d-sm-block text-start">
+                        <div class="fw-bold small text-dark">System Administrator</div>
+                        <span class="badge bg-danger font-mono" style="font-size: 0.65rem;">Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <partial name="_ToastAlerts" />
+
+        @RenderBody()
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="~/js/chart.min.js"></script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

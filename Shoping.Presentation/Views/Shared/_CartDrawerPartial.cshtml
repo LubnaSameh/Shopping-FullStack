@@ -1,0 +1,86 @@
+@model Shoping.BLL.DTOs.CartSummaryDto
+
+@if (Model.Items.Any())
+{
+    <div class="d-flex flex-column h-100">
+        <div class="flex-grow-1 overflow-auto pe-1">
+            @foreach (var item in Model.Items)
+            {
+                <div class="cart-item-row">
+                    <img src="@(string.IsNullOrEmpty(item.ProductImage) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100" : item.ProductImage)" 
+                         alt="@item.ProductName" 
+                         class="cart-item-img" />
+                    
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1 text-truncate fw-bold" style="max-width: 170px;">@item.ProductName</h6>
+                        <div class="text-primary fw-bold mb-2 font-mono">$@item.UnitPrice.ToString("N2")</div>
+                        
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="input-group input-group-sm rounded-pill overflow-hidden border" style="width: 105px;">
+                                <button class="btn btn-light px-2" type="button" onclick="updateCartItemQuantity(@item.Id, @(item.Quantity - 1))">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <span class="input-group-text bg-white px-2 fw-bold font-mono">@item.Quantity</span>
+                                <button class="btn btn-light px-2" type="button" onclick="updateCartItemQuantity(@item.Id, @(item.Quantity + 1))" @(item.Quantity >= item.AvailableStock ? "disabled" : "")>
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            
+                            <button class="btn btn-sm btn-outline-danger border-0 rounded-circle" type="button" onclick="removeCartItem(@item.Id)" title="Remove item">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="pt-3 border-top mt-auto">
+            <div class="d-flex justify-content-between mb-2 small text-muted">
+                <span>Subtotal:</span>
+                <span class="fw-bold text-dark font-mono">$@Model.SubTotal.ToString("N2")</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small text-muted">
+                <span>Estimated Shipping:</span>
+                <span class="fw-bold text-success font-mono">@(Model.ShippingCost == 0 ? "FREE" : "$" + Model.ShippingCost.ToString("N2"))</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3 fs-5 fw-bolder">
+                <span class="font-display">Total:</span>
+                <span class="text-primary font-mono">$@Model.TotalAmount.ToString("N2")</span>
+            </div>
+
+            <div class="d-grid gap-2">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Checkout" asp-action="Index" class="btn btn-modern-primary py-2 text-center rounded-pill">
+                        <i class="bi bi-lock-fill me-1"></i> Proceed to Checkout
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Checkout" class="btn btn-modern-primary py-2 text-center rounded-pill">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Log In to Checkout
+                    </a>
+                }
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary py-2 text-center rounded-pill">
+                    <i class="bi bi-bag me-1"></i> View Full Bag
+                </a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <div class="mb-3 text-muted">
+            <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                <i class="bi bi-bag-x fs-2"></i>
+            </div>
+        </div>
+        <h5 class="fw-bold mb-2 font-display">Your Cart is Empty</h5>
+        <p class="text-muted small mb-4">Discover our top hardware drops and flagship collections.</p>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-primary rounded-pill px-4">
+            <i class="bi bi-grid me-1"></i> Browse Products
+        </a>
+    </div>
+}

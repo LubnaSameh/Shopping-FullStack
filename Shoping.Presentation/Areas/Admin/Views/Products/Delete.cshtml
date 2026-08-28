@@ -1,0 +1,33 @@
+@model Shoping.BLL.DTOs.ProductDto
+@{
+    ViewData["Title"] = "Confirm Product Removal";
+}
+
+<div class="container-fluid p-0">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white max-w-2xl mx-auto">
+        <div class="text-center mb-4">
+            <div class="bg-danger-subtle text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                <i class="bi bi-trash3-fill fs-2"></i>
+            </div>
+            <h3 class="fw-bold mt-2 font-display">Delete Product SKU</h3>
+            <p class="text-muted small">Are you sure you want to permanently remove this product from the database catalog? This action cannot be reversed.</p>
+        </div>
+
+        <div class="p-3 bg-light rounded-4 border mb-4 d-flex align-items-center gap-3">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100" : Model.ImageUrl)" class="rounded-3 border object-fit-cover" style="width: 70px; height: 70px;" alt="@Model.Name" />
+            <div>
+                <h5 class="fw-bold mb-1 font-display">@Model.Name</h5>
+                <span class="text-muted small font-mono">Category: @Model.CategoryName | Price: $@Model.EffectivePrice.ToString("N2")</span>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 rounded-pill">Cancel</a>
+            <button type="submit" class="btn btn-danger px-4 py-2 rounded-pill shadow-sm">
+                <i class="bi bi-trash3 me-1"></i> Permanently Delete
+            </button>
+        </form>
+    </div>
+</div>

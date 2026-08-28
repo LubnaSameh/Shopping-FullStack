@@ -1,0 +1,99 @@
+@model OrderDto
+@{
+    ViewData["Title"] = "Order Confirmed Successfully! 🎉";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-white rounded-4 border shadow-sm p-4 p-md-5 text-center mb-4">
+                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-lg" style="width: 85px; height: 85px;">
+                    <i class="bi bi-check2-circle display-4"></i>
+                </div>
+                
+                <h2 class="fw-black text-dark mb-2 font-display">Thank You! Your Order is Confirmed 🎉</h2>
+                <p class="text-muted fs-6 mb-4">We've sent a digital invoice and tracking link to your registered email address.</p>
+
+                <div class="p-3 bg-light rounded-4 d-inline-block border mb-4">
+                    <span class="text-muted small text-uppercase tracking-wider">Your Tracking & Order Reference:</span>
+                    <h3 class="fw-bold text-primary mb-0 font-mono tracking-wider">#@Model.OrderNumber</h3>
+                </div>
+
+                <div class="text-start border-top pt-4">
+                    <h5 class="fw-bold mb-3 font-display"><i class="bi bi-receipt text-primary me-2"></i> Shipment & Billing Overview</h5>
+                    
+                    <div class="row g-3 mb-4 small">
+                        <div class="col-sm-6">
+                            <div class="text-muted">Recipient Name:</div>
+                            <div class="fw-bold text-dark">@Model.ShippingFullName</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted">Contact Phone:</div>
+                            <div class="fw-bold text-dark font-mono">@Model.ShippingPhone</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted">Delivery Address:</div>
+                            <div class="fw-bold text-dark">@Model.ShippingAddress, @Model.ShippingCity</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted">Payment Method:</div>
+                            <div class="fw-bold text-dark">@Model.PaymentMethod</div>
+                        </div>
+                    </div>
+
+                    <!-- Ordered Items List -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-sm align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="small text-uppercase fw-bold text-muted">Item</th>
+                                    <th class="small text-uppercase fw-bold text-muted">Unit Price</th>
+                                    <th class="small text-uppercase fw-bold text-muted">Qty</th>
+                                    <th class="small text-uppercase fw-bold text-muted text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold text-dark">@item.ProductName</div>
+                                        </td>
+                                        <td class="font-mono">$@item.UnitPrice.ToString("N2")</td>
+                                        <td class="font-mono">@item.Quantity</td>
+                                        <td class="fw-bold text-dark text-end font-mono">$@item.TotalPrice.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold text-muted">Shipping Fee:</td>
+                                    <td class="fw-bold text-end font-mono">@(Model.ShippingCost == 0 ? "FREE" : "$" + Model.ShippingCost.ToString("N2"))</td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <td colspan="3" class="text-end fs-6 fw-bold">Total Paid / Due:</td>
+                                    <td class="fs-6 fw-bold text-primary text-end font-mono">$@Model.FinalAmount.ToString("N2")</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-modern-primary rounded-pill px-4 py-2">
+                        <i class="bi bi-house me-1"></i> Back to Homepage
+                    </a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Account" asp-action="MyOrders" class="btn btn-outline-secondary rounded-pill px-4 py-2">
+                            <i class="bi bi-box-seam me-1"></i> Track in My Orders
+                        </a>
+                    }
+                    <button onclick="window.print();" class="btn btn-light border rounded-pill px-4 py-2">
+                        <i class="bi bi-printer me-1"></i> Print Invoice
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

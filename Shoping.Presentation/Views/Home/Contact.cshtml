@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Contact & Support";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-lg-10">
+        <div class="bg-white rounded-4 border shadow-sm p-4 p-md-5">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-2 font-mono">SUPPORT & HELP DESK</span>
+                    <h2 class="fw-black text-dark mb-3 font-display">We'd Love to Hear From You</h2>
+                    <p class="text-muted small leading-relaxed mb-4">Our dedicated technical and concierge support team is available 24/7 to assist with your order inquiries and hardware questions.</p>
+
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="brand-icon-wrapper rounded-circle" style="width: 44px; height: 44px;"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <div class="fw-bold small">Global HQ:</div>
+                                <div class="text-muted small">500 Tech Plaza, Silicon Hub, CA 94025</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="brand-icon-wrapper rounded-circle" style="width: 44px; height: 44px;"><i class="bi bi-telephone-fill"></i></div>
+                            <div>
+                                <div class="fw-bold small">Toll-Free Phone:</div>
+                                <div class="text-muted small font-mono">+1 (800) 555-2026</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="brand-icon-wrapper rounded-circle" style="width: 44px; height: 44px;"><i class="bi bi-envelope-fill"></i></div>
+                            <div>
+                                <div class="fw-bold small">Official Inquiries:</div>
+                                <div class="text-muted small font-mono">support@shoping2026.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="p-4 bg-light rounded-4 border">
+                        <h4 class="fw-bold mb-3 font-display">Send Us a Direct Message</h4>
+                        <form onsubmit="event.preventDefault(); showToast('Thank you! Your message has been sent. Our team will reply within 24 hours.', 'success'); this.reset();">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Your Full Name</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="Jane Doe" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Email Address</label>
+                                    <input type="email" class="form-control rounded-3" placeholder="jane@example.com" required />
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Subject Line</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="Order status, warranty question, partnership..." required />
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Message Details</label>
+                                    <textarea class="form-control rounded-3" rows="4" placeholder="How can our technical support team help you today?" required></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-modern-primary rounded-pill px-5 mt-4 shadow-sm">
+                                <i class="bi bi-send-fill me-1"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

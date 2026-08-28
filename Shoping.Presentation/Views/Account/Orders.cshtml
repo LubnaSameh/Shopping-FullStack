@@ -1,0 +1,75 @@
+@model IEnumerable<Shoping.BLL.DTOs.OrderDto>
+@{
+    ViewData["Title"] = "My Purchases - SHOPING 2026";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted"><i class="bi bi-house me-1"></i>Home</a></li>
+            <li class="breadcrumb-item"><a asp-action="Profile" class="text-decoration-none text-muted">Account</a></li>
+            <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">My Orders</li>
+        </ol>
+    </nav>
+
+    <h2 class="fw-bold mb-4 font-display"><i class="bi bi-box-seam text-primary me-2"></i> All Placed Orders</h2>
+
+    @if (Model.Any())
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var order in Model)
+            {
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <span class="text-muted small">Order ID:</span>
+                            <strong class="text-primary fs-5 ms-1 font-mono">#@order.OrderNumber</strong>
+                            <span class="text-muted small ms-3 font-mono"><i class="bi bi-calendar3 me-1"></i>@order.OrderDate.ToString("MMM dd, yyyy - hh:mm tt")</span>
+                        </div>
+                        <div>
+                            @switch (order.Status)
+                            {
+                                case Shoping.DAL.Entities.OrderStatus.Pending:
+                                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill font-mono"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                    break;
+                                case Shoping.DAL.Entities.OrderStatus.Processing:
+                                    <span class="badge bg-info text-dark px-3 py-2 rounded-pill font-mono"><i class="bi bi-gear me-1"></i> Processing</span>
+                                    break;
+                                case Shoping.DAL.Entities.OrderStatus.Shipped:
+                                    <span class="badge bg-primary px-3 py-2 rounded-pill font-mono"><i class="bi bi-truck me-1"></i> Dispatched</span>
+                                    break;
+                                case Shoping.DAL.Entities.OrderStatus.Delivered:
+                                    <span class="badge bg-success px-3 py-2 rounded-pill font-mono"><i class="bi bi-check-circle me-1"></i> Delivered</span>
+                                    break;
+                                case Shoping.DAL.Entities.OrderStatus.Cancelled:
+                                    <span class="badge bg-danger px-3 py-2 rounded-pill font-mono"><i class="bi bi-x-circle me-1"></i> Cancelled</span>
+                                    break;
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 border-top pt-3">
+                        <div>
+                            <span class="text-muted small">Items Count:</span> <strong>@order.Items.Count items</strong>
+                            <span class="text-muted small ms-3">Total Amount:</span> <strong class="text-dark fs-5 font-mono">$@order.FinalAmount.ToString("N2")</strong>
+                        </div>
+                        <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                            <i class="bi bi-eye me-1"></i> View Order Details
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+            <i class="bi bi-box-seam display-2 text-muted opacity-50 mb-3"></i>
+            <h4 class="fw-bold mb-2 font-display">No Orders Found</h4>
+            <p class="text-muted mb-4 small">You have not placed any orders with us yet.</p>
+            <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-primary mx-auto rounded-pill px-4">
+                Start Shopping Now
+            </a>
+        </div>
+    }
+</div>

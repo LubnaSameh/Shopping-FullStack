@@ -1,0 +1,237 @@
+@model PagedResult<ProductDto>
+@{
+    ViewData["Title"] = "Explore Flagship Store";
+    var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? new List<CategoryDto>();
+    var filter = ViewBag.Filter as ProductFilterDto ?? new ProductFilterDto();
+}
+
+<!-- Page Header & Breadcrumb -->
+<div class="mb-4 pb-3 border-bottom">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-2">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted"><i class="bi bi-house me-1"></i>Home</a></li>
+            <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Catalog & Store</li>
+        </ol>
+    </nav>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+            <h1 class="h3 fw-black mb-1 font-display">Discover Next-Gen Hardware</h1>
+            <p class="text-muted small mb-0">Showing <strong>@Model.TotalItems</strong> verified flagship items in catalog</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill font-mono small">
+                <i class="bi bi-stars text-warning me-1"></i> 2026 Edition Catalog
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Filter Sidebar -->
+    <div class="col-lg-3">
+        <div class="filter-sidebar sticky-top" style="top: 95px;">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                <h5 class="fw-bold mb-0 font-display fs-6"><i class="bi bi-sliders text-primary me-2"></i> Filter Products</h5>
+                <a asp-action="Index" class="text-decoration-none small text-muted hover-primary">Reset</a>
+            </div>
+
+            <form method="get" asp-action="Index">
+                <!-- Search Term -->
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Search Catalog</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="SearchTerm" class="form-control border-start-0 ps-0" placeholder="Model, SKU, title..." value="@filter.SearchTerm" />
+                    </div>
+                </div>
+
+                <!-- Categories Filter -->
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Department</label>
+                    <div class="d-flex flex-column gap-1" style="max-height: 200px; overflow-y: auto;">
+                        <div class="form-check custom-radio-card">
+                            <input class="form-check-input" type="radio" name="CategoryId" value="" id="cat_all" @(filter.CategoryId == null ? "checked" : "") onchange="this.form.submit()" />
+                            <label class="form-check-label small d-flex justify-content-between align-items-center w-100" for="cat_all">
+                                <span class="fw-medium">All Departments</span>
+                            </label>
+                        </div>
+                        @foreach (var cat in categories)
+                        {
+                            <div class="form-check custom-radio-card">
+                                <input class="form-check-input" type="radio" name="CategoryId" value="@cat.Id" id="cat_@cat.Id" @(filter.CategoryId == cat.Id ? "checked" : "") onchange="this.form.submit()" />
+                                <label class="form-check-label small d-flex justify-content-between align-items-center w-100" for="cat_@cat.Id">
+                                    <span class="fw-medium">@cat.Name</span>
+                                    <span class="badge bg-light text-muted border rounded-pill font-mono">@cat.ProductsCount</span>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Price Range -->
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Price Bounds ($)</label>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="number" name="MinPrice" class="form-control form-control-sm font-mono" placeholder="Min $" value="@filter.MinPrice" />
+                        </div>
+                        <div class="col-6">
+                            <input type="number" name="MaxPrice" class="form-control form-control-sm font-mono" placeholder="Max $" value="@filter.MaxPrice" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Stock Only -->
+                <div class="mb-4">
+                    <div class="form-check form-switch p-2 bg-light rounded-3 border">
+                        <input class="form-check-input ms-0 me-2" type="checkbox" name="InStockOnly" value="true" id="inStockCheck" @(filter.InStockOnly == true ? "checked" : "") onchange="this.form.submit()" />
+                        <label class="form-check-label small fw-semibold text-dark" for="inStockCheck">In-Stock Only</label>
+                    </div>
+                </div>
+
+                <!-- Sort By -->
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Sort Order</label>
+                    <select name="SortBy" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="" selected="@(string.IsNullOrEmpty(filter.SortBy))">Newest Arrivals</option>
+                        <option value="price_asc" selected="@(filter.SortBy == "price_asc")">Price: Low to High</option>
+                        <option value="price_desc" selected="@(filter.SortBy == "price_desc")">Price: High to Low</option>
+                        <option value="rating" selected="@(filter.SortBy == "rating")">Customer Rating</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-modern-primary w-100 btn-sm py-2 rounded-pill shadow-sm">
+                    <i class="bi bi-funnel me-1"></i> Apply Filters
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="col-lg-9">
+        @if (!Model.Items.Any())
+        {
+            <div class="bg-white p-5 rounded-4 border text-center my-2 shadow-sm">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-search fs-1"></i>
+                </div>
+                <h4 class="fw-bold font-display mt-2">No Matching Products Found</h4>
+                <p class="text-muted small mx-auto" style="max-width: 420px;">
+                    We couldn't find any products matching your current search or filter criteria. Try adjusting your filters or keyword query.
+                </p>
+                <a asp-action="Index" class="btn btn-modern-primary rounded-pill px-4 mt-2">View All Products</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var product in Model.Items)
+                {
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="product-card-2026">
+                            <div class="product-img-box">
+                                @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                                {
+                                    var discountPercent = (int)Math.Round((1 - (product.DiscountPrice.Value / product.Price)) * 100);
+                                    <span class="product-badge-pill bg-danger text-white shadow-sm">
+                                        -@discountPercent% OFF
+                                    </span>
+                                }
+                                @if (!product.IsAvailable)
+                                {
+                                    <span class="position-absolute top-0 end-0 m-2 badge bg-dark rounded-pill px-2 py-1 small fw-bold" style="z-index: 2;">
+                                        Out of Stock
+                                    </span>
+                                }
+                                <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" : product.ImageUrl)" alt="@product.Name" loading="lazy" />
+                            </div>
+
+                            <span class="product-category-chip">@product.CategoryName</span>
+                            <a asp-action="Details" asp-route-id="@product.Id" class="product-title-link" title="@product.Name">
+                                @product.Name
+                            </a>
+                            
+                            <div class="product-rating-stars mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi @(i <= Math.Round(product.AverageRating) ? "bi-star-fill text-warning" : "bi-star text-muted opacity-40")"></i>
+                                }
+                                <span class="text-muted small ms-1 font-mono">(@product.AverageRating.ToString("0.0"))</span>
+                            </div>
+
+                            <div class="product-price-box border-top border-light-subtle pt-3">
+                                <div>
+                                    <div class="current-price font-mono">$@product.EffectivePrice.ToString("N2")</div>
+                                    @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                                    {
+                                        <div class="old-price font-mono">$@product.Price.ToString("N2")</div>
+                                    }
+                                </div>
+                                
+                                @if (product.IsAvailable)
+                                {
+                                    <button class="btn-card-cart ms-auto btn-add-to-cart-ajax shadow-sm" 
+                                            data-product-id="@product.Id" 
+                                            title="Add to Shopping Cart" 
+                                            aria-label="Add to cart">
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn-card-cart ms-auto disabled opacity-50 bg-light text-muted" title="Out of stock" aria-label="Out of stock">
+                                        <i class="bi bi-slash-circle"></i>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Modern Pagination -->
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="mt-5 d-flex justify-content-center">
+                    <ul class="pagination pagination-rounded shadow-sm">
+                        <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" 
+                               asp-route-Page="@(Model.PageNumber - 1)"
+                               asp-route-SearchTerm="@filter.SearchTerm"
+                               asp-route-CategoryId="@filter.CategoryId"
+                               asp-route-MinPrice="@filter.MinPrice"
+                               asp-route-MaxPrice="@filter.MaxPrice"
+                               asp-route-SortBy="@filter.SortBy"
+                               asp-route-InStockOnly="@filter.InStockOnly"><i class="bi bi-chevron-left"></i></a>
+                        </li>
+                        
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                                <a class="page-link" asp-action="Index" 
+                                   asp-route-Page="@i"
+                                   asp-route-SearchTerm="@filter.SearchTerm"
+                                   asp-route-CategoryId="@filter.CategoryId"
+                                   asp-route-MinPrice="@filter.MinPrice"
+                                   asp-route-MaxPrice="@filter.MaxPrice"
+                                   asp-route-SortBy="@filter.SortBy"
+                                   asp-route-InStockOnly="@filter.InStockOnly">@i</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" 
+                               asp-route-Page="@(Model.PageNumber + 1)"
+                               asp-route-SearchTerm="@filter.SearchTerm"
+                               asp-route-CategoryId="@filter.CategoryId"
+                               asp-route-MinPrice="@filter.MinPrice"
+                               asp-route-MaxPrice="@filter.MaxPrice"
+                               asp-route-SortBy="@filter.SortBy"
+                               asp-route-InStockOnly="@filter.InStockOnly"><i class="bi bi-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        }
+    </div>
+</div>

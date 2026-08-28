@@ -1,0 +1,309 @@
+@{
+    ViewData["Title"] = "Discover Next-Gen Flagships";
+    var featuredProducts = ViewBag.FeaturedProducts as IEnumerable<ProductDto> ?? new List<ProductDto>();
+    var trendingProducts = ViewBag.TrendingProducts as IEnumerable<ProductDto> ?? new List<ProductDto>();
+    var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? new List<CategoryDto>();
+}
+
+<!-- 2026 Hero Section -->
+<section class="hero-section-2026 text-white position-relative">
+    <div class="hero-glow-blob"></div>
+    <div class="row align-items-center g-5 position-relative" style="z-index: 2;">
+        <div class="col-lg-7">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold mb-3 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-stars text-warning"></i> Exclusive 2026 Edition Drops
+            </span>
+            <h1 class="display-3 fw-black mb-3 leading-tight font-display">
+                Next-Gen Tech. <br />
+                <span class="text-gradient">Engineered for Tomorrow.</span>
+            </h1>
+            <p class="fs-5 text-light opacity-75 mb-4 leading-relaxed pe-lg-4">
+                Explore curated flagships, M3 Max computing, studio acoustics, titanium smartwatches, and next-gen smart devices with 2-year warranty and worldwide express shipping.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-primary btn-lg px-4 py-3">
+                    <i class="bi bi-bag-check-fill fs-5"></i> Explore Catalog
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-IsFeatured="true" class="btn btn-glass btn-lg px-4 py-3 text-white border-white border-opacity-25">
+                    <i class="bi bi-fire text-danger fs-5"></i> Featured Deals
+                </a>
+            </div>
+
+            <div class="row pt-4 border-top border-white border-opacity-10 text-center text-sm-start g-3">
+                <div class="col-4">
+                    <h3 class="fw-black mb-0 text-white font-display">50k+</h3>
+                    <small class="text-white text-opacity-60 fw-semibold">Global Customers</small>
+                </div>
+                <div class="col-4">
+                    <h3 class="fw-black mb-0 text-white font-display">100%</h3>
+                    <small class="text-white text-opacity-60 fw-semibold">Authentic Gear</small>
+                </div>
+                <div class="col-4">
+                    <h3 class="fw-black mb-0 text-white font-display">24/7</h3>
+                    <small class="text-white text-opacity-60 fw-semibold">Priority Support</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 text-center position-relative">
+            <div class="position-relative d-inline-block">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&auto=format&fit=crop&q=80" 
+                     class="img-fluid rounded-4 shadow-xl border border-white border-opacity-20" 
+                     style="max-height: 400px; width: 100%; object-fit: cover;" 
+                     alt="Flagship Showcase" />
+                
+                <!-- Floating Glass Badge -->
+                <div class="position-absolute bottom-0 start-0 translate-middle-y glass-panel-dark p-3 shadow-xl rounded-4 text-start d-none d-sm-block" style="color: #fff; margin-left: -20px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <i class="bi bi-shield-check fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="small fw-bold">Official Certified Warranty</div>
+                            <div class="text-success small fw-semibold" style="font-size: 0.75rem;">2-Year Global Replacement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust & Feature Badges -->
+<section class="trust-badges-bar">
+    <div class="row g-4">
+        <div class="col-lg-3 col-sm-6">
+            <div class="trust-item">
+                <div class="trust-icon-box">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">Free Express Shipping</h6>
+                    <small class="text-muted">On all orders over $150</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="trust-item">
+                <div class="trust-icon-box" style="background: var(--success-subtle); color: var(--success);">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">100% Secure Checkout</h6>
+                    <small class="text-muted">End-to-end encrypted payments</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="trust-item">
+                <div class="trust-icon-box" style="background: var(--warning-subtle); color: var(--warning);">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">30-Day Free Returns</h6>
+                    <small class="text-muted">No questions asked guarantee</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <div class="trust-item">
+                <div class="trust-icon-box" style="background: rgba(6, 182, 212, 0.12); color: var(--secondary);">
+                    <i class="bi bi-headset"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">24/7 Dedicated Support</h6>
+                    <small class="text-muted">Live human assistance anytime</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-1">CATEGORIES</span>
+            <h3 class="fw-black mb-0 font-display">Explore by Collection</h3>
+        </div>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-outline btn-sm px-4">
+            View All <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var cat in categories)
+        {
+            <div class="col-6 col-md-4 col-lg-2">
+                <a asp-controller="Shop" asp-action="Index" asp-route-CategoryId="@cat.Id" class="category-card-2026">
+                    <div class="category-icon-bubble">
+                        <i class="bi @(string.IsNullOrEmpty(cat.IconClass) ? "bi-tags" : cat.IconClass)"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1 text-center font-display" style="font-size: 0.95rem;">@cat.Name</h6>
+                    <span class="text-muted small">@cat.ProductsCount Items</span>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Trending Tech Section -->
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill fw-bold mb-1">HOT PICKS 🔥</span>
+            <h3 class="fw-black mb-0 font-display">Trending Now</h3>
+        </div>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-outline btn-sm px-4">
+            See More <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var product in trendingProducts)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card-2026">
+                    <div class="product-img-box">
+                        @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                        {
+                            var discountPercent = (int)Math.Round((1 - (product.DiscountPrice.Value / product.Price)) * 100);
+                            <span class="product-badge-pill bg-danger text-white shadow-sm">
+                                -@discountPercent% OFF
+                            </span>
+                        }
+                        <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" : product.ImageUrl)" alt="@product.Name" loading="lazy" />
+                    </div>
+
+                    <span class="product-category-chip">@product.CategoryName</span>
+                    <a asp-controller="Shop" asp-action="Details" asp-route-id="@product.Id" class="product-title-link" title="@product.Name">
+                        @product.Name
+                    </a>
+                    
+                    <div class="product-rating-stars mb-3">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= Math.Round(product.AverageRating) ? "bi-star-fill" : "bi-star text-muted")"></i>
+                        }
+                        <span class="text-muted small ms-1">(@product.AverageRating.ToString("0.0"))</span>
+                    </div>
+
+                    <div class="product-price-box border-top border-light-subtle pt-3">
+                        <div>
+                            <div class="current-price">$@product.EffectivePrice.ToString("N0")</div>
+                            @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                            {
+                                <div class="old-price">$@product.Price.ToString("N0")</div>
+                            }
+                        </div>
+                        
+                        <button class="btn-card-cart ms-auto btn-add-to-cart-ajax" 
+                                data-product-id="@product.Id" 
+                                title="Add to Cart" 
+                                aria-label="Add to cart">
+                            <i class="bi bi-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Promotional Showcase Banner -->
+<section class="mb-5">
+    <div class="p-5 rounded-4 position-relative overflow-hidden text-white shadow-xl" style="background: var(--dark); background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.3) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.25) 0, transparent 50%);">
+        <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+            <div class="col-lg-8">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3">LIMITED TIME DROP</span>
+                <h2 class="display-4 fw-black mb-3 font-display">Upgrade Your Workflow with Up to 35% Off Flagship Computing.</h2>
+                <p class="fs-5 text-light opacity-75 mb-4 leading-relaxed">Experience uncompromised power with Apple M3 Max and custom mechanical setups with 0% APR financing available.</p>
+                <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-primary btn-lg px-4 py-3 fw-bold">
+                    Shop Exclusive Deals <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+            <div class="col-lg-4 text-center d-none d-lg-block">
+                <i class="bi bi-laptop text-primary" style="font-size: 10rem; opacity: 0.35; filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-bold mb-1">HANDPICKED ⭐</span>
+            <h3 class="fw-black mb-0 font-display">Featured Products</h3>
+        </div>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-modern-outline btn-sm px-4">
+            View All <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var product in featuredProducts)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card-2026">
+                    <div class="product-img-box">
+                        @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                        {
+                            var discountPercent = (int)Math.Round((1 - (product.DiscountPrice.Value / product.Price)) * 100);
+                            <span class="product-badge-pill bg-danger text-white shadow-sm">
+                                -@discountPercent% OFF
+                            </span>
+                        }
+                        <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" : product.ImageUrl)" alt="@product.Name" loading="lazy" />
+                    </div>
+
+                    <span class="product-category-chip">@product.CategoryName</span>
+                    <a asp-controller="Shop" asp-action="Details" asp-route-id="@product.Id" class="product-title-link" title="@product.Name">
+                        @product.Name
+                    </a>
+                    
+                    <div class="product-rating-stars mb-3">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= Math.Round(product.AverageRating) ? "bi-star-fill" : "bi-star text-muted")"></i>
+                        }
+                        <span class="text-muted small ms-1">(@product.AverageRating.ToString("0.0"))</span>
+                    </div>
+
+                    <div class="product-price-box border-top border-light-subtle pt-3">
+                        <div>
+                            <div class="current-price">$@product.EffectivePrice.ToString("N0")</div>
+                            @if (product.DiscountPrice.HasValue && product.DiscountPrice.Value < product.Price)
+                            {
+                                <div class="old-price">$@product.Price.ToString("N0")</div>
+                            }
+                        </div>
+                        
+                        <button class="btn-card-cart ms-auto btn-add-to-cart-ajax" 
+                                data-product-id="@product.Id" 
+                                title="Add to Cart" 
+                                aria-label="Add to cart">
+                            <i class="bi bi-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Modern 2026 Newsletter Subscription -->
+<section class="py-5 bg-white rounded-4 border p-4 shadow-sm mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <h4 class="fw-bold mb-2 font-display"><i class="bi bi-envelope-check-fill text-primary me-2"></i> Join the 2026 Insider Club</h4>
+            <p class="text-muted mb-0">Receive member-only discounts, early access to flagship product drops, and tech news.</p>
+        </div>
+        <div class="col-lg-6">
+            <form onsubmit="event.preventDefault(); showToast('Thank you for subscribing! Check your inbox for your 10% discount code.', 'success');" class="d-flex gap-2">
+                <input type="email" required class="form-control form-control-modern rounded-pill px-4" placeholder="Enter your email address..." />
+                <button type="submit" class="btn btn-modern-primary rounded-pill px-4 text-nowrap">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,278 @@
+@using Microsoft.AspNetCore.Identity
+@using Shoping.DAL.Entities
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SHOPING 2026 | Next-Gen E-Commerce</title>
+    
+    <!-- Standard Bootstrap 5.3 LTR -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" />
+    
+    <!-- Custom Modern 2026 Styles -->
+    <link rel="stylesheet" href="~/css/site.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="bg-dark text-white py-2 px-3 small fw-semibold d-none d-md-block border-bottom border-dark border-opacity-50">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary px-2 py-1 rounded-pill" style="font-size: 0.7rem;">2026 SEASON</span>
+                <span class="text-light opacity-90">✨ Free Express Worldwide Shipping on orders over $150! Limited Time Offer.</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 opacity-75">
+                <span><i class="bi bi-headset me-1 text-primary"></i> Support: +1 (800) 555-2026</span>
+                <span>|</span>
+                <span><i class="bi bi-shield-check text-success me-1"></i> 100% Encrypted & Safe Checkout</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Glass Navigation Header -->
+    <header class="main-navbar">
+        <div class="container py-2">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+                <!-- Brand Logo -->
+                <a class="navbar-brand text-decoration-none" asp-controller="Home" asp-action="Index">
+                    <div class="brand-icon-wrapper">
+                        <i class="bi bi-hexagon-half fs-5"></i>
+                    </div>
+                    <div>
+                        <span class="fw-black fs-4 text-dark">SHOP<span class="text-gradient">ING</span></span>
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1 small" style="font-size: 0.65rem;">2026</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <form class="d-none d-lg-flex flex-grow-1 mx-4 search-container" asp-controller="Shop" asp-action="Index" method="get">
+                    <i class="bi bi-search search-icon-left"></i>
+                    <input type="text" name="SearchTerm" class="global-search-input" placeholder="Search laptops, smartphones, audio, gaming..." value="@Context.Request.Query["SearchTerm"]" />
+                    <span class="search-shortcut-badge">⌘K / /</span>
+                </form>
+
+                <!-- Navigation Action Buttons -->
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Mobile Search Trigger Button -->
+                    <button class="btn btn-light rounded-circle d-lg-none p-2 border shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearchCollapse" aria-label="Search">
+                        <i class="bi bi-search fs-5 text-dark"></i>
+                    </button>
+
+                    <!-- Cart Trigger Button with Counter -->
+                    <a asp-controller="Cart" asp-action="Index" class="cart-trigger-btn text-decoration-none shadow-sm" title="View Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge-count d-none">0</span>
+                    </a>
+
+                    <!-- User Account / Sign In Dropdown -->
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        var currentUser = await UserManager.GetUserAsync(User);
+                        var isAdmin = User.IsInRole("Admin");
+
+                        <div class="dropdown">
+                            <button class="btn btn-light rounded-pill px-3 py-2 border shadow-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="@(currentUser?.AvatarUrl ?? "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100")" class="rounded-circle border" width="28" height="28" style="object-fit: cover;" alt="Avatar" />
+                                <span class="fw-bold text-dark d-none d-sm-inline">@(currentUser?.FullName?.Split(' ')[0] ?? "Account")</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-xl border-0 rounded-4 p-2 mt-2" style="min-width: 230px;">
+                                <li class="px-3 py-2 border-bottom mb-2">
+                                    <div class="fw-bold text-dark">@currentUser?.FullName</div>
+                                    <div class="text-muted small text-truncate">@currentUser?.Email</div>
+                                    @if (isAdmin)
+                                    {
+                                        <span class="badge bg-danger mt-1"><i class="bi bi-shield-lock-fill me-1"></i> Administrator</span>
+                                    }
+                                </li>
+                                @if (isAdmin)
+                                {
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 fw-semibold text-danger d-flex align-items-center gap-2" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                            <i class="bi bi-speedometer2"></i> Admin Dashboard
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                }
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 fw-semibold d-flex align-items-center gap-2" asp-controller="Account" asp-action="MyOrders">
+                                        <i class="bi bi-box-seam text-primary"></i> My Orders
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 fw-semibold d-flex align-items-center gap-2" asp-controller="Account" asp-action="Profile">
+                                        <i class="bi bi-person-gear text-secondary"></i> Account Settings
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        <button type="submit" class="dropdown-item rounded-3 py-2 fw-semibold text-danger d-flex align-items-center gap-2">
+                                            <i class="bi bi-box-arrow-right"></i> Sign Out
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-light border rounded-pill px-3 py-2 fw-semibold text-dark shadow-sm">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Log In
+                            </a>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-modern-primary rounded-pill px-3 py-2 fw-semibold d-none d-sm-inline-flex">
+                                <i class="bi bi-person-plus me-1"></i> Register
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar Collapse -->
+            <div class="collapse mt-2 d-lg-none" id="mobileSearchCollapse">
+                <form asp-controller="Shop" asp-action="Index" method="get">
+                    <div class="input-group shadow-sm rounded-pill overflow-hidden border">
+                        <input type="text" name="SearchTerm" class="form-control border-0 py-2 ps-3" placeholder="Search products..." value="@Context.Request.Query["SearchTerm"]" />
+                        <button class="btn btn-primary px-3" type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Secondary Categories Navigation Bar -->
+        <div class="secondary-subnav d-none d-md-block">
+            <div class="container d-flex align-items-center justify-content-between">
+                <nav class="d-flex align-items-center gap-2">
+                    <a asp-controller="Home" asp-action="Index" class="subnav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="bi bi-house-door"></i> Home
+                    </a>
+                    <a asp-controller="Shop" asp-action="Index" class="subnav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shop" && string.IsNullOrEmpty(Context.Request.Query["IsFeatured"]) ? "active" : "")">
+                        <i class="bi bi-grid-fill text-primary"></i> All Products
+                    </a>
+                    <a asp-controller="Shop" asp-action="Index" asp-route-IsFeatured="true" class="subnav-link subnav-link-featured @(!string.IsNullOrEmpty(Context.Request.Query["IsFeatured"]) ? "active" : "")">
+                        <i class="bi bi-stars text-warning"></i> Featured Tech
+                        <span class="badge bg-warning text-dark subnav-badge">HOT</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="subnav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")">
+                        <i class="bi bi-info-circle"></i> About Us
+                    </a>
+                    <a asp-controller="Home" asp-action="Contact" class="subnav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")">
+                        <i class="bi bi-envelope"></i> Contact
+                    </a>
+                </nav>
+
+                <div class="d-flex align-items-center gap-3 text-muted small">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill font-mono">
+                        <i class="bi bi-lightning-charge-fill me-1"></i> Express 24h Dispatch
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main role="main" class="flex-grow-1 py-4">
+        <div class="container">
+            <partial name="_ToastAlerts" />
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Modern 2026 Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-auto border-top border-dark">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="brand-icon-wrapper">
+                            <i class="bi bi-hexagon-half fs-5"></i>
+                        </div>
+                        <span class="fw-black fs-4 text-white">SHOP<span class="text-gradient">ING</span></span>
+                    </div>
+                    <p class="text-secondary small leading-relaxed pe-lg-4">
+                        The ultimate destination for premium flagship electronics, precision audio, pro-tier computing, and next-gen gaming hardware. Backed by 2-year warranty and seamless global delivery.
+                    </p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="bi bi-discord"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold text-white mb-3 font-display">Quick Links</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary">
+                        <li><a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none hover-white">Home</a></li>
+                        <li><a asp-controller="Shop" asp-action="Index" class="text-secondary text-decoration-none hover-white">Shop All Products</a></li>
+                        <li><a asp-controller="Cart" asp-action="Index" class="text-secondary text-decoration-none hover-white">Shopping Cart</a></li>
+                        <li><a asp-controller="Home" asp-action="About" class="text-secondary text-decoration-none hover-white">About Brand</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact" class="text-secondary text-decoration-none hover-white">Help & Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold text-white mb-3 font-display">Customer Care</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary">
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white">Shipping & Delivery Policy</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white">30-Day Hassle-Free Returns</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none hover-white">Frequently Asked Questions</a></li>
+                        <li><a asp-controller="Account" asp-action="MyOrders" class="text-secondary text-decoration-none hover-white">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold text-white mb-3 font-display">Secure Payments</h6>
+                    <p class="text-secondary small mb-3">We support modern encrypted payment methods worldwide.</p>
+                    <div class="d-flex flex-wrap gap-3 fs-3 text-secondary">
+                        <i class="bi bi-credit-card-2-front text-white"></i>
+                        <i class="bi bi-wallet2 text-info"></i>
+                        <i class="bi bi-shield-lock text-success"></i>
+                        <i class="bi bi-apple text-light"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary border-opacity-25 pt-4 text-center small text-secondary">
+                <p class="mb-0">© 2026 SHOPING Inc. All rights reserved. Powered by .NET 9 Clean Architecture.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Fixed Dock Navigation -->
+    <div class="mobile-bottom-dock">
+        <a asp-controller="Home" asp-action="Index" class="mobile-dock-link active">
+            <i class="bi bi-house-door fs-5"></i>
+            <span>Home</span>
+        </a>
+        <a asp-controller="Shop" asp-action="Index" class="mobile-dock-link">
+            <i class="bi bi-grid fs-5"></i>
+            <span>Store</span>
+        </a>
+        <a asp-controller="Cart" asp-action="Index" class="mobile-dock-link">
+            <i class="bi bi-bag fs-5"></i>
+            <span>Cart</span>
+            <span class="cart-badge-count d-none">0</span>
+        </a>
+        <a asp-controller="Account" asp-action="@(SignInManager.IsSignedIn(User) ? "Profile" : "Login")" class="mobile-dock-link">
+            <i class="bi bi-person fs-5"></i>
+            <span>@(SignInManager.IsSignedIn(User) ? "Profile" : "Login")</span>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Next-Gen Site Scripts -->
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

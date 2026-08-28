@@ -1,0 +1,41 @@
+﻿## Ignore Visual Studio / VS Code temporary files and build output
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio cache / temporary files
+.vs/
+.vscode/
+.idea/
+*.GhostDoc.xml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Database files
+*.mdf
+*.ldf
+*.ndf
+
+## OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
